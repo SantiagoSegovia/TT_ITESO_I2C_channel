@@ -6,8 +6,7 @@ SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v
-
+PROJECT_SOURCES = project.v Debouncer.v I2C_Master_Module.v I2C_Module_1v1.v Load_Data.v Pulse_Generator.v i2c_clk_divider.v
 ifneq ($(GATES),yes)
 
 # RTL simulation:
