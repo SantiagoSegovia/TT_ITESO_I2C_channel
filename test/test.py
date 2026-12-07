@@ -36,14 +36,14 @@ from cocotb.utils import get_sim_time
 
 CLK_NS = 20                 # 50 MHz clock (REF_CLK_FREQ)
 SLAVE_ADDR = 0x50
-DEBOUNCE_MS = 21            # debouncer: 20 ms + margin
+DEBOUNCE_MS = 25            # debouncer: 20 ms + margin
 MAX_PHASE = 75              # longest SCL phase in clk cycles (400 kHz low)
 TIMEOUT_US = 200            # max wait for the STOP after the last press
 NUM_RANDOM = 5
 
 GL = os.environ.get("GATES") == "yes"                                  # gate level test
-#BYPASS = os.environ.get("BYPASS_DEBOUNCER") == "1" and not GL
-BYPASS = not GL
+BYPASS = os.environ.get("BYPASS_DEBOUNCER") == "1" and not GL
+#BYPASS = not GL
 FORCE_FAILS = os.environ.get("FORCE_FAILS") == "1"
 
 # ---------------- Helpers ----------------
