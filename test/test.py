@@ -5,12 +5,12 @@
 #
 # Same idea as tb_i2c_master.v, but using only the chip pins
 # (the gate level test can't see internal signals):
-#   - The test presses load_8b 3 times: (addr + rw), data1, data2
-#   - A small I2C slave model (address 0x50) answers on the SDA pin
-#   - Write: the slave must store data2 in mem[data1]
-#   - Wead : uo_out (data3) must show mem[data1]
-#   - Every transaction must end with a STOP and leave the bus idle
-#   - Changing the frequency must not stop the I2C timing (RTL only)
+#   - the test presses load_8b 3 times: (addr + rw), data1, data2
+#   - a small I2C slave model (address 0x50) answers on the SDA pin
+#   - write: the slave must store data2 in mem[data1]
+#   - read : uo_out (data3) must show mem[data1]
+#   - every transaction must end with a STOP and leave the bus idle
+#   - changing the frequency must not stop the I2C timing (RTL only)
 #
 # Pins:
 #   ui_in[7:0]   Data_in
@@ -43,8 +43,8 @@ NUM_RANDOM = 5
 
 GL = os.environ.get("GATES") == "yes"                                  # gate level test
 BYPASS = os.environ.get("BYPASS_DEBOUNCER") == "1" and not GL
-#BYPASS = not GL
 FORCE_FAILS = os.environ.get("FORCE_FAILS") == "1"
+
 
 # ---------------- Helpers ----------------
 def bit(sig, i):
@@ -249,11 +249,28 @@ async def press_load(dut, bus, value):
     if BYPASS:
         dut.user_project.channel.load_btn_clean.value = Force(1)
     await hold_button()
+    debug_button(dut, "press", "1")
     bus.load_n = 1
     bus.drive()
     if BYPASS:
         dut.user_project.channel.load_btn_clean.value = Force(0)
     await hold_button()
+    debug_button(dut, "release", "0")
+
+
+def debug_button(dut, when, expected):
+    """
+    RTL only: after holding the button, the debouncer output must have
+    followed it. If not, the press never reaches Load_Data.
+    """
+    if GL:
+        return
+    ch = dut.user_project.channel
+    clean = str(ch.load_btn_clean.value)
+    if clean != expected:
+        dut._log.warning(f"DEBUG: after the {when} the debouncer output is {clean} (expected {expected}), "
+                         f"counter_dbg={str(ch.debounce_counter_dbg.value)}, "
+                         f"load_8b pin={bit(dut.uio_in, 0)}, Load_Data state={str(ch.Load_Data_1.state.value)}")
 
 
 async def set_freq(dut, bus, res, sel):
@@ -314,6 +331,9 @@ async def send_i2c(dut, bus, res, name, f, addr, rw, d1, d2, fault=0):
     await press_load(dut, bus, (addr << 1) | rw)
     await press_load(dut, bus, d1)
     await press_load(dut, bus, d2)
+    if not GL:
+        dut._log.info(f"DEBUG: after 3 presses Load_Data state={str(dut.user_project.channel.Load_Data_1.state.value)}, "
+                      f"I2C FSM state={str(dut.user_project.channel.I2C_Module_1.state.value)}")
 
     # Wait for the STOP
     t = 0
