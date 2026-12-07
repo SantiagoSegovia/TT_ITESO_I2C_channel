@@ -64,6 +64,6 @@ I2C_Master_Module #(
   assign uio_oe  = {4'b0000, 1'b1,  drive_low_sig_wire,  1'b0,   1'b0};
 
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, uio_in[7:3], 1'b0};
+  wire _unused = &{ena, uio_in[7:3], 1'b0}; 
 
 endmodule
