@@ -45,10 +45,10 @@ module Debouncer
     // Debouncer Logic
     //-------------------------------------------------------------------------
 
-    always @(posedge clk or posedge reset)
+    always @(posedge clk or negedge reset)
     begin
 
-        if (reset)
+        if (!reset)
         begin
 
             sync_ff1  <= 1'b0;
