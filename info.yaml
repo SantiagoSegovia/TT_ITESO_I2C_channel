@@ -1,6 +1,6 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
+  title:        "I2C Master module controller"      # Project title
   author:       "Antonio de Jesús Arenas Pérez"      # Your name
   discord:      "N/A"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "I2C Master module controller for manual commands loading"      # One line description of what your project does
@@ -26,34 +26,30 @@ project:
     - "i2c_clk_divider.v"
 
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
-pinout:
-  # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "DATA_IN[0] / RW"
+  ui[1]: "DATA_IN[1] / ADDR[0]"
+  ui[2]: "DATA_IN[2] / ADDR[1]"
+  ui[3]: "DATA_IN[3] / ADDR[2]"
+  ui[4]: "DATA_IN[4] / ADDR[3]"
+  ui[5]: "DATA_IN[5] / ADDR[4]"
+  ui[6]: "DATA_IN[6] / ADDR[5]"
+  ui[7]: "DATA_IN[7] / ADDR[6]"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "READ_DATA[0]"
+  uo[1]: "READ_DATA[1]"
+  uo[2]: "READ_DATA[2]"
+  uo[3]: "READ_DATA[3]"
+  uo[4]: "READ_DATA[4]"
+  uo[5]: "READ_DATA[5]"
+  uo[6]: "READ_DATA[6]"
+  uo[7]: "READ_DATA[7]"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
+  uio[0]: "LOAD_N (button, active low)"
+  uio[1]: "FREQ_SEL (0: 400kHz, 1: 1MHz)"
+  uio[2]: "SDA"
+  uio[3]: "SCL"
   uio[4]: ""
   uio[5]: ""
   uio[6]: ""
