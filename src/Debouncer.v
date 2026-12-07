@@ -45,10 +45,10 @@ module Debouncer
     // Debouncer Logic
     //-------------------------------------------------------------------------
 
-    always @(posedge clk or negedge reset)
+    always @(posedge clk or posedge reset)
     begin
 
-        if (!reset)
+        if (reset)
         begin
 
             sync_ff1  <= 1'b0;
@@ -85,16 +85,19 @@ module Debouncer
                 counter <= counter + 1'b1;
 
                 //---------------------------------------------------------
-                // Counter overflow means input remained stable long enough
+                // Input stable for 20 ms (1,000,000 clk @ 50 MHz)
                 //---------------------------------------------------------
 
-                if (&counter)
+                if (counter == 21'd999_999)
                 begin
 
                     clean_out <= sync_ff2;
                     counter   <= 21'd0;
 
                 end
+                //---------------------------------------------------------
+                // Counter overflow means input remained stable long enough
+                //---------------------------------------------------------
 
             end
 
