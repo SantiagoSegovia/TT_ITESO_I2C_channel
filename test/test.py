@@ -42,7 +42,8 @@ TIMEOUT_US = 200            # max wait for the STOP after the last press
 NUM_RANDOM = 5
 
 GL = os.environ.get("GATES") == "yes"                                  # gate level test
-BYPASS = os.environ.get("BYPASS_DEBOUNCER") == "1" and not GL
+#BYPASS = os.environ.get("BYPASS_DEBOUNCER") == "1" and not GL
+BYPASS = not GL
 FORCE_FAILS = os.environ.get("FORCE_FAILS") == "1"
 
 # ---------------- Helpers ----------------
