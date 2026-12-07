@@ -57,6 +57,7 @@ I2C_Master_Module #(
 
   // Bidirectional outputs bits 7 to 4 are unused, tie low
   assign uio_out[7:4] = 4'b0000;
+  assign uio_out[1:0] = 2'b00;  // Try to fix gds error
 
   // DIRECTIONS of bidirectional port
   //                Unused  scl(out)   sda (bi)         sel(in) load(in)
